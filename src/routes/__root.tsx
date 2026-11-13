@@ -13,6 +13,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import { BlackStarField } from "@/components/site/BlackStarField";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { VantaFogBackground } from "@/components/site/VantaFogBackground";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -143,6 +144,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <SmoothScroll />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>

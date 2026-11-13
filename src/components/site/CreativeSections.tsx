@@ -40,7 +40,7 @@ export function CreativeSections({ projects }: { projects: Project[] }) {
               start: "top top",
               end: () => `+=${distance()}`,
               pin,
-              scrub: 0.6,
+              scrub: 0.9,
               invalidateOnRefresh: true,
               anticipatePin: 1,
             },
