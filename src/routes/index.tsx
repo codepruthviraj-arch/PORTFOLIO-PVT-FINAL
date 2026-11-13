@@ -13,7 +13,7 @@ import {
 import { Nav, Badge } from "@/components/site/Nav";
 import { SectionLink } from "@/components/site/SectionLink";
 import { Footer } from "@/components/site/Footer";
-import { ProjectCard } from "@/components/site/ProjectCard";
+import { CreativeSections } from "@/components/site/CreativeSections";
 import { MusicPlayer } from "@/components/site/MusicPlayer";
 import { Reveal, SectionTitle, Placeholder } from "@/components/site/Reveal";
 import { projects, pipeline, services, experience, howIWork, clients, links } from "@/lib/content";
@@ -128,12 +128,18 @@ export const Route = createFileRoute("/")({
       { name: "description", content: DESC },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
-      { property: "og:image", content: "https://ik.imagekit.io/prithvii/Untitled%20design%20(5).png" },
+      {
+        property: "og:image",
+        content: "https://ik.imagekit.io/prithvii/Untitled%20design%20(5).png",
+      },
       { property: "og:url", content: "https://prithvii.vercel.app/" },
       { property: "og:type", content: "website" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
-      { name: "twitter:image", content: "https://ik.imagekit.io/prithvii/Untitled%20design%20(5).png" },
+      {
+        name: "twitter:image",
+        content: "https://ik.imagekit.io/prithvii/Untitled%20design%20(5).png",
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -146,7 +152,7 @@ function Index() {
       <Nav />
       <main>
         <Hero />
-        <Work />
+        <CreativeSections projects={projects} />
         <Services />
         <Experience />
         <Twisted />
@@ -307,29 +313,6 @@ function Hero() {
   );
 }
 
-function Work() {
-  return (
-    <section id="work" className="scroll-mt-24 px-4 py-10">
-      <Shell>
-        <Reveal>
-          <div className="text-center">
-            <div className="inline-block text-left">
-              <SectionTitle ghost="Portfolio">Selected Work</SectionTitle>
-            </div>
-          </div>
-        </Reveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 120}>
-              <ProjectCard p={p} />
-            </Reveal>
-          ))}
-        </div>
-      </Shell>
-    </section>
-  );
-}
-
 function Services() {
   return (
     <section id="services" className="scroll-mt-24 px-4 py-20">
@@ -452,8 +435,8 @@ function About() {
               <div className="aspect-video w-full overflow-hidden rounded-2xl border border-border bg-card shadow-card">
                 <iframe
                   className="h-full w-full"
-                  src="https://www.youtube.com/embed/w6gN_MUFN9I?rel=0&modestbranding=1&controls=1&vq=hd1080"
-                  title="YouTube video player"
+                  src="https://www.youtube.com/embed/a3rQW9nRbPw?rel=0&modestbranding=1&controls=1&vq=hd1080"
+                  title="About Pruthviraj"
                   allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen

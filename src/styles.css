@@ -201,6 +201,23 @@ html.dark {
   font-weight: 600;
 }
 
+.project-image {
+  filter: grayscale(0);
+  transition: filter 500ms ease;
+}
+
+@media (min-width: 768px) {
+  .project-image {
+    filter: grayscale(1);
+  }
+
+  .group:hover .project-image,
+  .group:focus-visible .project-image,
+  .project-image:hover {
+    filter: grayscale(0);
+  }
+}
+
 @keyframes brandMarquee {
   to {
     transform: translateX(-50%);

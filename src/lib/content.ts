@@ -26,6 +26,27 @@ export const projects: Project[] = [
     roles: ["Concept", "Scripting", "Videography", "Editing", "Social Media"],
   },
   {
+    slug: "education-client",
+    name: "Institute",
+    category: "Social Media Management",
+    role: "Planning, reels, stories & editing",
+    image: "https://ik.imagekit.io/prithvii/Institute%20Education%20Collage%20Poster.png",
+    description:
+      "Running social media for an education institute — content planning, reels, stories and editing.",
+    tags: ["Planning", "Reels", "Stories", "Editing"],
+    roles: ["Strategy", "Concept", "Videography", "Editing", "Social Media"],
+  },
+  {
+    slug: "cafe-client",
+    name: "Cafe",
+    category: "Social Media Management",
+    role: "Planning, reels, stories & editing",
+    image: "https://ik.imagekit.io/prithvii/Nightlife%20Caf%C3%A9%20Memories%20Collage.png",
+    description: "Cafe video showcase. Project details will be added later.",
+    tags: ["Content", "Production", "Editing", "Promotion"],
+    roles: ["Concept", "Videography", "Editing", "Promotion"],
+  },
+  {
     slug: "arihant-jewellers",
     name: "Jewellery Business",
     location: "Chhatrapati Sambhajinagar, Maharashtra",
@@ -44,17 +65,6 @@ export const projects: Project[] = [
       "Editing",
       "Social Media",
     ],
-  },
-  {
-    slug: "education-client",
-    name: "Institute",
-    category: "Social Media Management",
-    role: "Planning, reels, stories & editing",
-    image: "https://ik.imagekit.io/prithvii/Institute%20Education%20Collage%20Poster.png",
-    description:
-      "Running social media for an education institute — content planning, reels, stories and editing.",
-    tags: ["Planning", "Reels", "Stories", "Editing"],
-    roles: ["Strategy", "Concept", "Videography", "Editing", "Social Media"],
   },
   {
     slug: "advocate-client",

@@ -55,6 +55,12 @@ const instituteVideos = [
   "WSNe2ByRGEk",
   "https://player.vimeo.com/video/1233487678?badge=0&autopause=0&player_id=0&app_id=58479",
 ];
+const cafeVideos = [
+  "https://player.vimeo.com/video/1246714627?autopause=0&player_id=0&app_id=58479",
+  "https://player.vimeo.com/video/1246714625?autopause=0&player_id=0&app_id=58479",
+  "https://player.vimeo.com/video/1246714626?autopause=0&player_id=0&app_id=58479",
+];
+const cafeVideoTitles = ["Yalla Yalla", "meridian", "0418 (2)(2)"];
 const professionalServicesVideos = [
   "https://player.vimeo.com/video/1233482843?badge=0&autopause=0&player_id=0&app_id=58479",
   "https://player.vimeo.com/video/1233481932?badge=0&autopause=0&player_id=0&app_id=58479",
@@ -92,6 +98,8 @@ function Label({ children }: { children: string }) {
 function CaseStudy() {
   const { project: p } = Route.useLoaderData();
   const next = projects[(projects.findIndex((x) => x.slug === p.slug) + 1) % projects.length]!;
+  const highlightedPipeline =
+    p.slug === "cafe-client" ? ["Concept", "Production", "Edit"] : p.roles;
   return (
     <div className="bg-background">
       <Nav />
@@ -157,6 +165,7 @@ function CaseStudy() {
           {p.slug === "arihant-jewellers" ||
           p.slug === "event-campaigns" ||
           p.slug === "education-client" ||
+          p.slug === "cafe-client" ||
           p.slug === "advocate-client" ? (
             <Reveal className="mt-12">
               <Label>Selected Videos</Label>
@@ -167,7 +176,9 @@ function CaseStudy() {
                     ? eventCampaignVideos
                     : p.slug === "education-client"
                       ? instituteVideos
-                      : professionalServicesVideos
+                      : p.slug === "cafe-client"
+                        ? cafeVideos
+                        : professionalServicesVideos
                 ).map((videoId, index) => (
                   <div
                     key={`${videoId}-${index}`}
@@ -178,13 +189,15 @@ function CaseStudy() {
                         className="h-full w-full"
                         src={buildVideoEmbedUrl(videoId)}
                         title={
-                          videoId.includes("1234325476")
-                            ? "book fest prapti reel"
-                            : videoId.includes("1233481931")
-                              ? "shlok's father 3rd reel"
-                              : videoId.includes("1233481930")
-                                ? "6Th video"
-                                : `${p.name} video ${index + 1}`
+                          p.slug === "cafe-client"
+                            ? cafeVideoTitles[index]!
+                            : videoId.includes("1234325476")
+                              ? "book fest prapti reel"
+                              : videoId.includes("1233481931")
+                                ? "shlok's father 3rd reel"
+                                : videoId.includes("1233481930")
+                                  ? "6Th video"
+                                  : `${p.name} video ${index + 1}`
                         }
                         allow={
                           videoId.includes("1234325476")
@@ -225,7 +238,7 @@ function CaseStudy() {
               {flow.map((s, i) => (
                 <li key={s} className="flex items-center gap-4">
                   <span
-                    className={`text-2xl font-semibold uppercase tracking-tight md:text-3xl ${p.roles.some((r) => s.startsWith(r.slice(0, 4))) ? "" : "text-ink-muted"}`}
+                    className={`text-2xl font-semibold uppercase tracking-tight md:text-3xl ${highlightedPipeline.some((r) => s.startsWith(r.slice(0, 4))) ? "" : "text-ink-muted"}`}
                   >
                     {s}
                   </span>
