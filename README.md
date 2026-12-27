@@ -24,4 +24,4 @@ Please open an issue for bugs or ideas. For changes, open a pull request with a 
 
 ## License
 
-No license has been added to this repository yet.
+Licensed under the [MIT License](LICENSE).
