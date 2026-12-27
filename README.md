@@ -1,26 +1,27 @@
-# Pixel Perfect Pixels
+# Portfolio
 
-Implement exactly the screenshot and nothing else
+This is my portfolio website. I built it with help from Codex.
 
-This project was built with [Lovable](https://lovable.dev).
+Website: https://prithvii.vercel.app
 
-**Live app**: https://snap-shot-magic-513.lovable.app
+## Tech stack
 
-## Build with Lovable
+React, TypeScript, and Vite.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/7513c453-b4da-496b-99c8-87c5f6efc6a5).
+## Local development
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Install Node.js and npm, then run:
 
-## Development
+Clone: `git clone https://github.com/codepruthviraj-arch/PORTFOLIO-PVT-FINAL.git`
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install: `cd PORTFOLIO-PVT-FINAL` and `npm install`
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Start the development server: `npm run dev`
+
+## Contributing
+
+Please open an issue for bugs or ideas. For changes, open a pull request with a description and how you tested it.
+
+## License
+
+No license has been added to this repository yet.
