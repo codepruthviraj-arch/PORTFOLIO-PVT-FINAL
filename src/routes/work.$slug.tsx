@@ -5,6 +5,7 @@ import { SectionLink } from "@/components/site/SectionLink";
 import { Footer } from "@/components/site/Footer";
 import { Reveal, Placeholder } from "@/components/site/Reveal";
 import { SaturatingProjectImage } from "@/components/site/SaturatingProjectImage";
+import { ProjectVideoFrame } from "@/components/site/ProjectVideoFrame";
 import { projects } from "@/lib/content";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -31,65 +32,6 @@ export const Route = createFileRoute("/work/$slug")({
 });
 
 const flow = ["Strategy", "Concept", "Script", "Production", "Edit", "Distribution"];
-const jewelleryVideos = [
-  "https://vimeo.com/1239031181?share=copy&fl=sv&fe=ci",
-  "https://vimeo.com/1239031183?share=copy&fl=sv&fe=ci",
-  "https://vimeo.com/1239031182?share=copy&fl=sv&fe=ci",
-  "https://vimeo.com/1239031288?share=copy&fl=sv&fe=ci",
-  "https://vimeo.com/1239031284?share=copy&fl=sv&fe=ci",
-  "https://vimeo.com/1239031355?share=copy&fl=sv&fe=ci",
-];
-const eventCampaignVideos = [
-  "x-2LphCY0ig",
-  "https://vimeo.com/1236281801?share=copy&fl=sv&fe=ci",
-  "https://vimeo.com/1239029314?share=copy&fl=sv&fe=ci",
-  "https://vimeo.com/1239029797?share=copy&fl=sv&fe=ci",
-  "https://vimeo.com/1239029315?share=copy&fl=sv&fe=ci",
-  "https://vimeo.com/1239030349?share=copy&fl=sv&fe=ci",
-];
-const instituteVideos = [
-  "https://player.vimeo.com/video/1233487679?badge=0&autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1233479998?badge=0&autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1233487944?badge=0&autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1233487676?badge=0&autopause=0&player_id=0&app_id=58479",
-  "WSNe2ByRGEk",
-  "https://player.vimeo.com/video/1233487678?badge=0&autopause=0&player_id=0&app_id=58479",
-];
-const cafeVideos = [
-  "https://player.vimeo.com/video/1246714627?autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1246714625?autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1246714626?autopause=0&player_id=0&app_id=58479",
-];
-const cafeVideoTitles = ["Yalla Yalla", "meridian", "0418 (2)(2)"];
-const professionalServicesVideos = [
-  "https://player.vimeo.com/video/1233482843?badge=0&autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1233481932?badge=0&autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1233481933?badge=0&autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1233481931?badge=0&autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1233481930?badge=0&autopause=0&player_id=0&app_id=58479",
-  "https://player.vimeo.com/video/1234325476?badge=0&autopause=0&player_id=0&app_id=58479",
-];
-
-function buildVideoEmbedUrl(videoId: string) {
-  if (videoId.includes("player.vimeo.com")) {
-    return videoId;
-  }
-
-  const vimeoMatch = videoId.match(/vimeo\.com\/(\d+)/);
-  if (vimeoMatch) {
-    return `https://player.vimeo.com/video/${vimeoMatch[1]}?title=0&byline=0&portrait=0&playsinline=1`;
-  }
-
-  const params = new URLSearchParams({
-    rel: "0",
-    modestbranding: "1",
-    playsinline: "1",
-    vq: "hd1080",
-    controls: "1",
-  });
-
-  return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
-}
 
 function Label({ children }: { children: string }) {
   return <h2 className="label-mono text-muted-foreground">/{children}</h2>;
@@ -162,51 +104,19 @@ function CaseStudy() {
             </Reveal>
           </div>
 
-          {p.slug === "arihant-jewellers" ||
-          p.slug === "event-campaigns" ||
-          p.slug === "education-client" ||
-          p.slug === "cafe-client" ||
-          p.slug === "advocate-client" ? (
+          {p.videos?.length ? (
             <Reveal className="mt-12">
               <Label>Selected Videos</Label>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {(p.slug === "arihant-jewellers"
-                  ? jewelleryVideos
-                  : p.slug === "event-campaigns"
-                    ? eventCampaignVideos
-                    : p.slug === "education-client"
-                      ? instituteVideos
-                      : p.slug === "cafe-client"
-                        ? cafeVideos
-                        : professionalServicesVideos
-                ).map((videoId, index) => (
+                {p.videos.map((video, index) => (
                   <div
-                    key={`${videoId}-${index}`}
+                    key={`${video.source}-${index}`}
                     className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-card"
                   >
                     <div className="aspect-[9/16] w-full">
-                      <iframe
-                        className="h-full w-full"
-                        src={buildVideoEmbedUrl(videoId)}
-                        title={
-                          p.slug === "cafe-client"
-                            ? cafeVideoTitles[index]!
-                            : videoId.includes("1234325476")
-                              ? "book fest prapti reel"
-                              : videoId.includes("1233481931")
-                                ? "shlok's father 3rd reel"
-                                : videoId.includes("1233481930")
-                                  ? "6Th video"
-                                  : `${p.name} video ${index + 1}`
-                        }
-                        allow={
-                          videoId.includes("1234325476")
-                            ? "autoplay; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                            : "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        }
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                        loading="lazy"
+                      <ProjectVideoFrame
+                        video={video}
+                        fallbackTitle={`${p.name} video ${index + 1}`}
                       />
                     </div>
                   </div>
@@ -218,13 +128,10 @@ function CaseStudy() {
               <div className="hidden h-[420px] rounded-[1.5rem] border border-border bg-card/70 md:block" />
               <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-card">
                 <div className="aspect-[9/16] w-full">
-                  <iframe
-                    className="h-full w-full"
-                    src={buildVideoEmbedUrl("uDGcUm2gqio")}
-                    title="YouTube short"
-                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
+                  <ProjectVideoFrame
+                    video={{ source: "uDGcUm2gqio" }}
+                    fallbackTitle="YouTube short"
+                    loading="eager"
                   />
                 </div>
               </div>

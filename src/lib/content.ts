@@ -1,7 +1,14 @@
 // Edit everything here: projects, services, experience, links.
 // To add a real image, import it and set `image` on the project.
 
+export type ProjectVideo = {
+  source: string;
+  title?: string;
+  allowAutoplay?: boolean;
+};
+
 export type Project = {
+  videos?: ProjectVideo[];
   slug: string;
   name: string;
   location?: string;
@@ -24,6 +31,14 @@ export const projects: Project[] = [
     description: "",
     tags: ["Concepts", "Reels", "Editing", "Promotion"],
     roles: ["Concept", "Scripting", "Videography", "Editing", "Social Media"],
+    videos: [
+      { source: "x-2LphCY0ig" },
+      { source: "https://vimeo.com/1236281801?share=copy&fl=sv&fe=ci" },
+      { source: "https://vimeo.com/1239029314?share=copy&fl=sv&fe=ci" },
+      { source: "https://vimeo.com/1239029797?share=copy&fl=sv&fe=ci" },
+      { source: "https://vimeo.com/1239029315?share=copy&fl=sv&fe=ci" },
+      { source: "https://vimeo.com/1239030349?share=copy&fl=sv&fe=ci" },
+    ],
   },
   {
     slug: "education-client",
@@ -35,6 +50,29 @@ export const projects: Project[] = [
       "Running social media for an education institute — content planning, reels, stories and editing.",
     tags: ["Planning", "Reels", "Stories", "Editing"],
     roles: ["Strategy", "Concept", "Videography", "Editing", "Social Media"],
+    videos: [
+      {
+        source:
+          "https://player.vimeo.com/video/1233487679?badge=0&autopause=0&player_id=0&app_id=58479",
+      },
+      {
+        source:
+          "https://player.vimeo.com/video/1233479998?badge=0&autopause=0&player_id=0&app_id=58479",
+      },
+      {
+        source:
+          "https://player.vimeo.com/video/1233487944?badge=0&autopause=0&player_id=0&app_id=58479",
+      },
+      {
+        source:
+          "https://player.vimeo.com/video/1233487676?badge=0&autopause=0&player_id=0&app_id=58479",
+      },
+      { source: "WSNe2ByRGEk" },
+      {
+        source:
+          "https://player.vimeo.com/video/1233487678?badge=0&autopause=0&player_id=0&app_id=58479",
+      },
+    ],
   },
   {
     slug: "cafe-client",
@@ -45,6 +83,20 @@ export const projects: Project[] = [
     description: "Cafe video showcase. Project details will be added later.",
     tags: ["Content", "Production", "Editing", "Promotion"],
     roles: ["Concept", "Videography", "Editing", "Promotion"],
+    videos: [
+      {
+        source: "https://player.vimeo.com/video/1246714627?autopause=0&player_id=0&app_id=58479",
+        title: "Yalla Yalla",
+      },
+      {
+        source: "https://player.vimeo.com/video/1246714625?autopause=0&player_id=0&app_id=58479",
+        title: "meridian",
+      },
+      {
+        source: "https://player.vimeo.com/video/1246714626?autopause=0&player_id=0&app_id=58479",
+        title: "0418 (2)(2)",
+      },
+    ],
   },
   {
     slug: "arihant-jewellers",
@@ -65,6 +117,14 @@ export const projects: Project[] = [
       "Editing",
       "Social Media",
     ],
+    videos: [
+      { source: "https://vimeo.com/1239031181?share=copy&fl=sv&fe=ci" },
+      { source: "https://vimeo.com/1239031183?share=copy&fl=sv&fe=ci" },
+      { source: "https://vimeo.com/1239031182?share=copy&fl=sv&fe=ci" },
+      { source: "https://vimeo.com/1239031288?share=copy&fl=sv&fe=ci" },
+      { source: "https://vimeo.com/1239031284?share=copy&fl=sv&fe=ci" },
+      { source: "https://vimeo.com/1239031355?share=copy&fl=sv&fe=ci" },
+    ],
   },
   {
     slug: "advocate-client",
@@ -76,6 +136,36 @@ export const projects: Project[] = [
       "Short-form video content for a professional services client, from creation to reel edit.",
     tags: ["Short-form", "Reels", "Editing"],
     roles: ["Concept", "Videography", "Production", "Editing"],
+    videos: [
+      {
+        source:
+          "https://player.vimeo.com/video/1233482843?badge=0&autopause=0&player_id=0&app_id=58479",
+      },
+      {
+        source:
+          "https://player.vimeo.com/video/1233481932?badge=0&autopause=0&player_id=0&app_id=58479",
+      },
+      {
+        source:
+          "https://player.vimeo.com/video/1233481933?badge=0&autopause=0&player_id=0&app_id=58479",
+      },
+      {
+        source:
+          "https://player.vimeo.com/video/1233481931?badge=0&autopause=0&player_id=0&app_id=58479",
+        title: "shlok's father 3rd reel",
+      },
+      {
+        source:
+          "https://player.vimeo.com/video/1233481930?badge=0&autopause=0&player_id=0&app_id=58479",
+        title: "6Th video",
+      },
+      {
+        source:
+          "https://player.vimeo.com/video/1234325476?badge=0&autopause=0&player_id=0&app_id=58479",
+        title: "book fest prapti reel",
+        allowAutoplay: true,
+      },
+    ],
   },
 ];
 
